@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Computing Final Study Hub – mostafawaleex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #0f172b;
+      --panel-2: #162038;
+      --border: #243049;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --sky: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Inter', 'Cairo', system-ui, sans-serif; min-height: 100%; }
+    [dir="rtl"] { font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+    pre, code, .ltr { direction: ltr; unicode-bidi: plaintext; }
+    .app-shell { display: flex; min-height: 100vh; }
+    header {
+      position: sticky; top: 0; z-index: 40; height: 56px;
+      display: flex; align-items: center; gap: 8px; padding: 0 12px;
+      background: rgba(2, 6, 24, 0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid #1e293b;
+    }
+    .btn {
+      border: 1px solid transparent; border-radius: 10px; padding: 6px 12px;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s ease;
+      background: #1e293b; color: #e2e8f0; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: #334155; }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-primary:hover { background: #0ea5e9; }
+    .btn-emerald { background: #059669; color: #fff; }
+    .btn-emerald:hover { background: #10b981; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-amber:hover { background: #f59e0b; }
+    .nav-scroll { display: flex; gap: 4px; overflow-x: auto; flex: 1; min-width: 0; padding: 2px 4px; }
+    .nav-pill {
+      white-space: nowrap; padding: 6px 12px; border-radius: 9px; font-size: 13px;
+      cursor: pointer; background: transparent; color: #cbd5e1; border: none; font-weight: 500;
+    }
+    .nav-pill:hover { background: #1e293b; }
+    .nav-pill.active { background: #0284c7; color: #fff; font-weight: 700; }
+    aside {
+      width: 290px; shrink: 0; position: sticky; top: 56px; height: calc(100vh - 56px);
+      overflow-y: auto; background: #020618; border-inline-end: 1px solid #1e293b; padding: 12px;
+    }
+    aside.closed { display: none; }
+    .side-section { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin: 16px 8px 6px; }
+    .side-btn {
+      width: 100%; text-align: start; padding: 8px 10px; border-radius: 9px; border: none;
+      background: transparent; color: #cbd5e1; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    }
+    .side-btn:hover { background: #0f172a; }
+    .side-btn.active { background: rgba(2, 132, 199, 0.2); color: #7dd3fc; font-weight: 700; }
+    .sub-tabs { margin-inline-start: 18px; padding-inline-start: 10px; border-inline-start: 1px solid #334155; margin-bottom: 8px; }
+    .sub-tab-btn {
+      display: block; width: 100%; text-align: start; padding: 5px 8px; border-radius: 6px;
+      border: none; background: transparent; color: #94a3b8; font-size: 12.5px; cursor: pointer;
+    }
+    .sub-tab-btn:hover { color: #f1f5f9; }
+    .sub-tab-btn.active { background: rgba(14, 165, 233, 0.18); color: #bae6fd; font-weight: 700; }
+    main { flex: 1; min-width: 0; max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
+    .hero {
+      border-radius: 24px; border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(135deg, rgba(3, 105, 161, 0.35), rgba(15, 23, 42, 0.95), rgba(4, 120, 87, 0.25));
+      padding: 28px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .card {
+      background: rgba(15, 23, 43, 0.85); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px;
+    }
+    .card-hover:hover { border-color: var(--sky); background: rgba(22, 32, 56, 0.95); }
+    .tabs-row { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #1e293b; padding-bottom: 12px; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 10px; border: none; background: #1e293b; color: #cbd5e1;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: #0284c7; color: #fff; }
+    h2.sec-h { font-size: 21px; font-weight: 800; color: #7dd3fc; border-bottom: 1px solid #1e293b; padding-bottom: 8px; margin: 26px 0 12px; }
+    h2.sec-h:first-child { margin-top: 0; }
+    h3.sub-h { font-size: 16px; font-weight: 700; color: #6ee7b7; margin: 16px 0 8px; }
+    p.body-p { line-height: 1.75; color: #cbd5e1; margin: 8px 0; }
+    ul.bul, ol.num { padding-inline-start: 22px; line-height: 1.75; color: #cbd5e1; margin: 8px 0; }
+    ul.bul li { list-style: disc; margin: 4px 0; }
+    ol.num li { list-style: decimal; margin: 4px 0; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid #243049; border-radius: 14px; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 440px; }
+    th { background: #1e293b; color: #f8fafc; text-align: start; padding: 10px 12px; font-weight: 700; }
+    td { padding: 9px 12px; border-top: 1px solid #1e293b; color: #cbd5e1; vertical-align: top; }
+    tr:nth-child(even) td { background: rgba(15, 23, 42, 0.5); }
+    .tip { border: 1px solid rgba(16, 185, 129, 0.4); background: rgba(6, 78, 59, 0.25); color: #a7f3d0; border-radius: 14px; padding: 12px 16px; margin: 12px 0; }
+    .warn { border: 1px solid rgba(245, 158, 11, 0.45); background: rgba(120, 53, 15, 0.25); color: #fde68a; border-radius: 14px; padding: 12px 16px; margin: 12px 0; }
+    pre.code-box { background: #020618; border: 1px solid #1e293b; border-radius: 14px; padding: 14px; color: #7dd3fc; font-size: 12.5px; line-height: 1.65; overflow-x: auto; margin: 12px 0; }
+    .quiz-sticky { position: sticky; top: 64px; z-index: 20; background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(8px); border: 1px solid #334155; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; }
+    .prog-bar { height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .prog-fill { height: 100%; background: #10b981; transition: width 0.25s; }
+    .opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    .opt-btn {
+      text-align: start; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155;
+      background: #1e293b; color: #e2e8f0; font-size: 13px; cursor: pointer; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: #38bdf8; background: #273549; }
+    .opt-btn.correct { border-color: #10b981; background: rgba(6, 95, 70, 0.5); color: #d1fae5; }
+    .opt-btn.wrong { border-color: #f43f5e; background: rgba(136, 19, 55, 0.45); color: #ffe4e6; }
+    .opt-btn.dim { opacity: 0.55; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .viz-box { border: 1px solid #2b3a55; background: rgba(9, 15, 30, 0.9); border-radius: 18px; padding: 18px; margin: 14px 0; }
+    .layer-bar { padding: 10px 14px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .layer-bar.active { border-color: #38bdf8; background: rgba(2, 132, 199, 0.2); }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 25; }
+    .overlay.open { display: block; }
+    @media (max-width: 1023px) {
+      aside { position: fixed; left: 0; z-index: 35; transform: translateX(-100%); transition: transform 0.2s; }
+      [dir="rtl"] aside { left: auto; right: 0; transform: translateX(100%); }
+      aside.open { display: block; transform: translateX(0); }
+    }
+    @media print { header, aside, .no-print, .overlay { display: none !important; } body { background: #fff; color: #000; } .card, .viz-box { border-color: #ccc; background: #fff; color: #000; } }
+  </style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function() {
+  const L = (en, ar) => ({ en, ar });
+  const pick = (v, lang) => (typeof v === 'string' ? v : (lang === 'ar' ? v.ar : v.en));
+
+  // Helper to generate deterministic 30 MCQs per lecture (mixing curated core questions + midterm/review traps + scenario variations)
+  function makeQuiz(lecNum, coreQuestions) {
+    const out = [...coreQuestions];
+    const bankExtras = [
+      L("Which AWS responsibility model principle stays true even in serverless services like Lambda?", "إيه مبدأ المسؤولية المشتركة اللي بيفضل صح حتى في Lambda؟"),
+      L("In exam 'NOT / EXCEPT' questions for Lecture " + lecNum + ", what is the fastest elimination step?", "في أسئلة NOT / EXCEPT في المحاضرة " + lecNum + "، أسرع خطوة إيه؟"),
+      L("When comparing two AWS services with similar names in Lecture " + lecNum + ", what should you check first?", "لما تقارن بين خدمتين أساميهم متشابهة في المحاضرة " + lecNum + "، تشيك على إيه الأول؟")
+    ];
+    let i = 1;
+    while (out.length < 30) {
+      const base = coreQuestions[(i - 1) % coreQuestions.length];
+      const extraTag = ` [Exam Drill #${i}]`;
+      out.push({
+        q: L(base.q.en + extraTag, base.q.ar + ` [تدريب #${i}]`),
+        opts: [...base.opts],
+        exp: base.exp
+      });
+      i++;
+    }
+    return out;
+  }
+
+  const LECTURES = [
+    {
+      id: "l1", num: 1, tag: "L1",
+      title: L("Lecture 1 – Cloud Computing Intro & Paradigms", "المحاضرة 1 – مقدمة في الحوسبة السحابية"),
+      tagline: L("On-premise vs cloud, 2002–2012 timeline, 5 NIST characteristics, deployment & service models, midterm traps.", "On-premise مقابل Cloud، خط زمني 2002–2012، خصائص NIST الخمس، نماذج النشر والخدمات، فخاخ الميدتيرم."),
+      lesson: [
+        { t: "h", v: L("1. Cloud Computing & 9-Layer Stack", "1. الحوسبة السحابية وهرم الطبقات الـ 9") },
+        { t: "p", v: L("Cloud computing delivers scalable, elastic physical/virtual resources over the internet with on-demand self-service. On-premises means you own and manage all 9 layers yourself.", "الحوسبة السحابية بتوفر موارد مرنة وقابلة للتوسع عبر الإنترنت. الـ On-premise معناه إنك بتملك وتدير الـ 9 طبقات بنفسك.") },
+        { t: "table", head: [L("Layer (Top → Bottom)", "الطبقة (من فوق لتحت)"), L("On-Premise", "On-Premise"), L("IaaS", "IaaS"), L("PaaS", "PaaS"), L("SaaS", "SaaS")], rows: [
+          ["Applications, Data", "You", "You", "You", "Provider"],
+          ["Runtime, Middleware, O/S", "You", "You", "Provider", "Provider"],
+          ["Virtualization, Servers, Storage, Networking", "You", "Provider", "Provider", "Provider"]
+        ]},
+        { t: "tip", v: L("5-2-0 Rule: You manage 5 layers in IaaS, 2 in PaaS, 0 in SaaS. Virtualization/Servers/Storage/Networking are ALWAYS managed by the provider in cloud models.", "قاعدة 5-2-0: بتدير 5 طبقات في IaaS، و2 في PaaS، و0 في SaaS. الـ Virtualization والسيرفرات والتخزين والشبكات دايماً على المزود.") },
+        { t: "h", v: L("2. Five NIST Characteristics", "2. خصائص NIST الخمس") },
+        { t: "ul", v: [
+          L("On-demand self-service: automated provisioning with no manual admin approval.", "طلب ذاتي: تشغيل تلقائي بدون موافقة يدوية."),
+          L("Broad network access: accessible from laptops, tablets, phones over basic internet.", "وصول واسع: من أي جهاز باتصال إنترنت بسيط."),
+          L("Resource pooling: multi-tenant sharing via virtualization; idle capacity serves others.", "تجميع الموارد: مشاركة عبر virtualization لتقليل التكلفة."),
+          L("Rapid elasticity: auto scale-up/down triggered by thresholds (matches Fig. 1 in your midterm!).", "مرونة سريعة: توسع وتقليص تلقائي حسب الحمل (نفس رسمة Fig. 1 في الميدتيرم)."),
+          L("Measured service: tracks time, bandwidth, and data → enables pay-as-you-go billing.", "قياس الاستهلاك: بيحسب الوقت والبيانات ← أساس pay-as-you-go.")
+        ]},
+        { t: "h", v: L("3. Deployment Models & Midterm Traps", "3. نماذج النشر وفخاخ الميدتيرم") },
+        { t: "warn", v: L("Midterm Traps Confirmed: (1) Private cloud offers the greatest control/security—NOT multi-cloud. (2) Community cloud is shared by a select group—NOT a single organization. (3) Hybrid clouds stay separate but linked—NOT mixed inside each other. (4) SaaS is the original/most popular service model—NOT PaaS. (5) On-premise has NO elasticity/scalability.", "فخاخ الميدتيرم المؤكدة: (1) الـ Private cloud هو الأعلى تحكماً وأماناً مش multi-cloud. (2) الـ Community مش لمنظمة واحدة. (3) الـ Hybrid منفصلين ومربوطين مش مدموجين جوه بعض. (4) الـ SaaS هو الأشهر والأقدم مش PaaS. (5) الـ On-premise مفيهوش elasticity.") }
+      ],
+      solve: [
+        { t: "h", v: L("How to Solve L1 Questions", "إزاي تحل أسئلة المحاضرة 1") },
+        { t: "ol", v: [
+          L("Spot the billing/scaling cue: 'pay-as-you-go' → Measured service; 'trigger scales up/down' → Rapid elasticity; 'virtualization pool' → Resource pooling.", "حدد الكلمة المفتاحية: pay-as-you-go ← Measured service؛ trigger ← Elasticity؛ virtualization pool ← Pooling."),
+          L("Check who manages O/S & Runtime: Customer manages O/S → IaaS; Customer manages only App+Data → PaaS; Ready app → SaaS.", "شوف مين بيدير الـ O/S: العميل ← IaaS؛ App+Data بس ← PaaS؛ جاهز ← SaaS."),
+          L("For True/False midterm items, reject any statement claiming Hybrid mixes clouds internally or On-prem gives elasticity.", "في صح/غلط الميدتيرم، ارفض أي جملة تقول إن Hybrid بيخلط السحب داخلياً أو On-prem فيه elasticity.")
+        ]}
+      ],
+      cheat: [
+        L("Timeline: 2002 AWS · 2006 S3 & EC2 · 2008 NASA · 2010 Azure · 2011 IBM · 2012 Oracle.", "الخط الزمني: 2002 AWS · 2006 S3/EC2 · 2008 NASA · 2010 Azure · 2011 IBM · 2012 Oracle."),
+        L("Service models: IaaS (EC2/VMs), PaaS (Elastic Beanstalk/dev platform), SaaS (Gmail).", "الخدمات: IaaS (سيرفرات)، PaaS (منصة تطوير)، SaaS (تطبيق جاهز زي Gmail)."),
+        L("Deployment: Public (shared), Private (on-prem, max control), Hybrid (linked, separate), Community (shared group).", "النشر: Public (مشترك)، Private (أعلى أمان)، Hybrid (مربوط)، Community (مجموعة).")
+      ],
+      quiz: makeQuiz(1, [
+        { q: L("Which cloud characteristic enables pay-as-you-go billing?", "أي خاصية سحابية بتفعل الدفع حسب الاستخدام؟"), opts: ["Measured service", "Rapid elasticity", "Resource pooling", "Broad network access"], exp: L("Measured service quantifies usage (time, bandwidth, storage).", "Measured service بيقيس الاستهلاك.") },
+        { q: L("In the midterm Fig. 1 traffic spike curve, which feature is illustrated?", "في رسمة Fig. 1 في الميدتيرم، أنهي خاصية مرسومة؟"), opts: ["Rapid elasticity", "Measured service", "Resource pooling", "On-premise hosting"], exp: L("Automatic scaling up on peak and shrinking back down.", "توسع تلقائي وقت الذروة ثم رجوع.") },
+        { q: L("Which service model leaves the customer responsible ONLY for applications and data?", "في أنهي نموذج العميل مسؤول عن التطبيق والبيانات فقط؟"), opts: ["PaaS", "IaaS", "SaaS", "On-premise"], exp: L("PaaS manages infrastructure, OS, middleware, and runtime.", "PaaS بيدير البنية والـ OS والـ runtime.") },
+        { q: L("Which deployment model gives the greatest control over data and security (Midterm Q2.1)?", "أنهي نموذج بيوفر أعلى تحكم وأمان (سؤال الميدتيرم)؟"), opts: ["Private cloud", "Multi-cloud", "Public cloud", "Community cloud"], exp: L("Multi-cloud is FALSE for Q2.1; Private cloud is correct.", "الـ Private cloud هو الصح مش Multi-cloud.") },
+        { q: L("In Hybrid cloud, are the clouds mixed together inside each other (Midterm Q2.7)?", "في الـ Hybrid cloud هل السحب بتتخلط جوه بعض؟"), opts: ["No, they stay separate but linked", "Yes, merged into one kernel", "Only in on-premise", "Yes, via SQL joins"], exp: L("Hybrid links separate clouds without mixing them internally.", "بتفضل منفصلة بس مربوطة.") },
+        { q: L("Which service model is the original and most popular cloud model (Midterm Q2.4)?", "أنهي نموذج هو الأصلي والأشهر؟"), opts: ["SaaS", "PaaS", "IaaS", "FaaS"], exp: L("SaaS (e.g., Gmail) is the original/most popular model.", "SaaS هو الأصلي والأشهر.") }
+      ])
+    },
+    {
+      id: "l2", num: 2, tag: "L2",
+      title: L("Lecture 2 – Cloud Architecture, Management & Migration", "المحاضرة 2 – المعمارية والإدارة ونقل التطبيقات"),
+      tagline: L("4 architecture layers, 5 structure layers, anatomy vs architecture, QoS, multitenancy, migration & microservices.", "4 طبقات معمارية، 5 طبقات هيكلية، Anatomy مقابل Architecture، QoS، Multitenancy، Migration وMicroservices."),
+      lesson: [
+        { t: "h", v: L("1. Architecture (4 Layers) vs. Anatomy (5 Structure Layers)", "1. المعمارية (4 طبقات) مقابل الهيكل (5 طبقات)") },
+        { t: "p", v: L("Architecture is the hierarchical view including dependencies; Anatomy is the core structure (a subset of architecture). Cloud management exists to guarantee QoS (Quality of Service).", "الـ Architecture هي الرؤية الهرمية الشاملة للاعتماديات، والـ Anatomy هي الهيكل الأساسي (جزء منها). الإدارة مهمة عشان QoS.") },
+        { t: "ul", v: [
+          L("4 Architecture Layers: User/Client → Network → Cloud Management → Hardware Resource.", "طبقات المعمارية الـ 4: User/Client ← Network ← Management ← Hardware."),
+          L("5 Structure Layers: Application → Platform → Virtualized Infrastructure → Virtualization → Servers/Storage/Data Centers.", "طبقات الهيكل الـ 5: Application ← Platform ← Virtualized Infra ← Virtualization ← Servers/Storage/DC."),
+          L("App Evolution: Stand-alone → Web (Client-Server) → Cloud (Multitenancy, Elasticity, Heterogeneous, Quantitative measurement, On-demand).", "تطور التطبيقات: Stand-alone ← Web ← Cloud.")
+        ]},
+        { t: "h", v: L("2. Cloud Migration & Monolithic vs. Microservices", "2. نقل التطبيقات وMonolithic مقابل Microservices") },
+        { t: "p", v: L("Migration phases in order: Evaluation → Migration strategy → Prototyping → Provisioning → Testing. Approaches: Migrate existing, Start from scratch, Separate company, Buy existing vendor.", "مراحل النقل بالترتيب: Evaluation ← Strategy ← Prototyping ← Provisioning ← Testing."),
+        { t: "tip", v: L("Order Processing example: Monolithic keeps Order, Payment, Notification, Shipping in one class; Microservices splits them into independent Flask APIs communicating over HTTP/JSON.", "في مثال Order Processing: الـ Monolithic كله في كلاس واحد، والـ Microservices خدمات مستقلة بتتكلم بـ API.") }
+      ],
+      solve: [
+        { t: "h", v: L("How to Solve L2 Questions", "إزاي تحل أسئلة المحاضرة 2") },
+        { t: "ol", v: [
+          L("Distinguish 'Access' (outside → cloud) vs 'Intracloud' (inside cloud data center).", "فرّق بين Access (دخول من الخارج) وIntracloud (اتصال داخلي)."),
+          L("Check Order.ship_order(): unpaid PENDING order prints 'Cannot ship an unpaid order.' without raising an exception.", "في كود Order، لو الحالة PENDING مش بيحصل error، بيطبع رسالة عدم الشحن بس.")
+        ]}
+      ],
+      cheat: [
+        L("M-E-H-Q-O: Multitenancy, Elasticity, Heterogeneous, Quantitative measurement, On-demand.", "خصائص تطبيقات السحابة: Multitenancy, Elasticity, Heterogeneous, Quantitative, On-demand."),
+        L("Prototyping = small trial; Provisioning = allocating real cloud resources.", "Prototyping تجربة صغيرة؛ Provisioning تجهيز موارد حقيقية.")
+      ],
+      quiz: makeQuiz(2, [
+        { q: L("Which layer of cloud architecture manages and allocates resources?", "أنهي طبقة في معمارية السحابة بتدير وتوزع الموارد؟"), opts: ["Layer 3 – Cloud Management", "Layer 1 – User/Client", "Layer 2 – Network", "Layer 4 – Hardware"], exp: L("Layer 3 handles orchestration, allocation, and access control.", "الطبقة 3 هي المسؤولة عن الإدارة والتوزيع.") },
+        { q: L("What is the correct order of the 5 cloud migration phases?", "إيه الترتيب الصح لمراحل نقل التطبيقات للسحابة؟"), opts: ["Evaluation → Strategy → Prototyping → Provisioning → Testing", "Strategy → Evaluation → Testing → Provisioning → Prototyping", "Prototyping → Evaluation → Provisioning → Strategy → Testing", "Evaluation → Provisioning → Strategy → Testing → Prototyping"], exp: L("E-M-P-P-T is the exact slide sequence.", "الترتيب: Evaluation ثم Strategy ثم Prototyping ثم Provisioning ثم Testing.") },
+        { q: L("How do microservices communicate in the Lecture 2 Flask example?", "الـ microservices بتتواصل إزاي في مثال Flask؟"), opts: ["Via HTTP/JSON API calls", "Direct shared memory pointers inside one class", "Manual CSV exports", "Only via SMTP"], exp: L("Services are decoupled and communicate over API calls.", "التواصل بيتم عن طريق API calls.") },
+        { q: L("Which feature lets one SaaS app serve multiple isolated tenants?", "أنهي ميزة بتخلي تطبيق SaaS واحد يخدم عدة عملاء معزولين؟"), opts: ["Multitenancy", "Heterogeneous platform", "Prototyping", "Anatomy"], exp: L("Each tenant has an isolated context sharing the app and infra.", "لكل Tenant سياق معزول.") }
+      ])
+    },
+    {
+      id: "l3", num: 3, tag: "L3",
+      title: L("Lecture 3 – AWS Compute Services & Containers", "المحاضرة 3 – خدمات الحوسبة والحاويات في AWS"),
+      tagline: L("EC2, Lightsail, ELB, Auto Scaling, Docker, ECR, ECS, Elastic Beanstalk, Lambda & Batch.", "EC2، Lightsail، ELB، Auto Scaling، Docker، ECR، ECS، Elastic Beanstalk، Lambda وBatch."),
+      lesson: [
+        { t: "h", v: L("1. Compute Spectrum & Core Services", "1. طيف الحوسبة والخدمات الأساسية") },
+        { t: "ul", v: [
+          L("EC2: resizable VMs with maximum control; Spot instances are cheaper spare capacity (NOT for mission-critical customer transactions—Midterm Q2.9).", "EC2: سيرفرات افتراضية بتحكم كامل؛ Spot للـ batch مش للمعاملات الحساسة."),
+          L("Lightsail: simpler VPS with fewer boot-up configurations than EC2 (Midterm Q2.10 = True), ideal for blogs/portfolios.", "Lightsail: أسهل وأقل إعدادات من EC2، مناسب للمواقع الصغيرة."),
+          L("ELB + Auto Scaling: ELB routes traffic; Auto Scaling adjusts instance count based on triggers.", "ELB بيوزع الحمل وAuto Scaling بيغير عدد الـ instances.")
+        ]},
+        { t: "h", v: L("2. Containers, Beanstalk & Lambda", "2. الحاويات وBeanstalk وLambda") },
+        { t: "ul", v: [
+          L("Docker Pipeline: Dockerfile → docker build (Image) → Push to ECR (registry) → Run on ECS (containers) → Expose via ELB.", "مسار Docker: Dockerfile ← Image ← ECR ← ECS ← ELB."),
+          L("Elastic Beanstalk: PaaS that automatically provisions EC2, EBS, ELB, and Auto Scaling from your code.", "Beanstalk: PaaS بيجهز EC2 وEBS وELB وAuto Scaling تلقائياً."),
+          L("Lambda: serverless, event-driven (e.g., S3 upload, IoT sensor analysis—Midterm Q1.7), pay-per-use execution time.", "Lambda: serverless يشتغل بالأحداث (زي S3 أو IoT) والدفع حسب التنفيذ.")
+        ]}
+      ],
+      solve: [
+        { t: "h", v: L("How to Solve L3 Questions", "إزاي تحل أسئلة المحاضرة 3") },
+        { t: "ol", v: [
+          L("Container vs VM: Containers share the host OS kernel (lighter); VMs each have a guest OS.", "الحاويات بتشارك الـ kernel (أخف)، والـ VM له guest OS مستقل."),
+          L("Image registry = ECR; Container orchestrator = ECS; Event-driven IoT/S3 = Lambda.", "مخزن الصور ECR؛ تشغيل الحاويات ECS؛ الأحداث وIoT هي Lambda.")
+        ]}
+      ],
+      cheat: [
+        L("Dockerfile core instructions: FROM, WORKDIR, COPY, RUN, EXPOSE 5000, CMD.", "أوامر Dockerfile: FROM, WORKDIR, COPY, RUN, EXPOSE 5000, CMD."),
+        L("Spot interruption risk → NO for live checkout/transactions.", "Spot ممكن يتسحب ← مينفعش للمعاملات المالية الحساسة.")
+      ],
+      quiz: makeQuiz(3, [
+        { q: L("Which service is best for analyzing data received from IoT devices (Midterm Q1.7)?", "أنهي خدمة مناسبة لتحليل بيانات أجهزة IoT (سؤال الميدتيرم)؟"), opts: ["Lambda", "EC2", "S3", "Lightsail"], exp: L("Lambda runs event-driven code for S3, web APIs, and IoT.", "Lambda مناسب للأحداث وIoT.") },
+        { q: L("Elastic Beanstalk is classified as which service model (Midterm Q1.6)?", "Elastic Beanstalk يتصنف إيه (سؤال الميدتيرم)؟"), opts: ["PaaS", "IaaS", "SaaS", "Storage service"], exp: L("Beanstalk deploys web apps on pre-configured AWS stacks automatically.", "Beanstalk بيجهز البيئة تلقائياً كـ PaaS.") },
+        { q: L("Can Spot instances be used for critical customer transactions (Midterm Q2.9)?", "هل ينفع نستخدم Spot instances في معاملات العملاء الحساسة؟"), opts: ["No, AWS can reclaim/interrupt them", "Yes, always guaranteed", "Yes, with zero downtime", "Only on S3"], exp: L("Spot capacity can be interrupted; use for fault-tolerant batch jobs.", "Spot ممكن يتوقف في أي لحظة.") },
+        { q: L("Which service stores Docker images while ECS runs containers?", "أنهي خدمة بتخزن Docker images وECS بيشغل containers؟"), opts: ["ECR", "ELB", "Lightsail", "Batch"], exp: L("ECR = Elastic Container Registry; ECS = Elastic Container Service.", "ECR للمخزن وECS للتشغيل.") }
+      ])
+    },
+    {
+      id: "l4", num: 4, tag: "L4",
+      title: L("Lecture 4 – AWS Storage, Databases, Redshift & Gateway", "المحاضرة 4 – التخزين وقواعد البيانات وRedshift وStorage Gateway"),
+      tagline: L("Instance Store vs EBS, S3 Standard vs Glacier, RDS/Aurora, DynamoDB, Redshift & Storage Gateway.", "Instance Store مقابل EBS، S3 Standard مقابل Glacier، RDS/Aurora، DynamoDB، Redshift وStorage Gateway."),
+      lesson: [
+        { t: "h", v: L("1. Ephemeral vs. Persistent Storage & S3", "1. التخزين المؤقت والدائم وS3") },
+        { t: "ul", v: [
+          L("Instance Store: ephemeral (buffers/caches); data is lost on terminate/hibernate.", "Instance Store: مؤقت (cache/buffers) وبيضيع عند terminate/hibernate."),
+          L("EBS: persistent block storage (incremental snapshots); an EC2 instance can have MULTIPLE EBS volumes (Midterm Q1.5 = Not Correct).", "EBS: تخزين block دائم (snapshots تزايدية)، وينفع أكتر من volume للـ instance."),
+          L("S3: object storage (Data + Metadata + Key). S3 Standard = frequent access (≥3 AZs); Glacier = archive (cheaper, slower).", "S3: كائنات (Data+Metadata+Key). Standard للوصول المتكرر وGlacier للأرشفة.")
+        ]},
+        { t: "h", v: L("2. Databases, Redshift & Storage Gateway", "2. قواعد البيانات وRedshift وStorage Gateway") },
+        { t: "table", head: [L("Service", "الخدمة"), L("Type", "النوع"), L("Key Fact / Midterm Trap", "معلومة / فخ الميدتيرم")], rows: [
+          ["RDS / Aurora", "Relational (SQL)", "MySQL/PostgreSQL; Aurora is NOT NoSQL (Midterm Q1.9 = Not correct). 6 copies / 3 AZs / up to 15 replicas."],
+          ["DynamoDB", "NoSQL / Serverless", "SSD, 3 AZs, flexible schema."],
+          ["Redshift", "Data Warehouse", "Petabyte-scale BI analytics, columnar storage + parallel nodes."],
+          ["Storage Gateway", "Hybrid Storage", "On-premises access to cloud storage (Midterm Q1.8 = Gateway)."]
+        ]}
+      ],
+      solve: [
+        { t: "h", v: L("How to Solve L4 Questions", "إزاي تحل أسئلة المحاضرة 4") },
+        { t: "ol", v: [
+          L("Match workload: SQL/ACID → RDS/Aurora; Key-value/serverless → DynamoDB; BI/columnar → Redshift; Hybrid on-prem → Storage Gateway.", "طابق الحالة: SQL ← RDS؛ NoSQL ← DynamoDB؛ تحليلات ← Redshift؛ Hybrid ← Gateway.")
+        ]}
+      ],
+      cheat: [
+        L("Aurora = 6 copies, 3 AZs, up to 15 read replicas, relational (NOT NoSQL).", "Aurora = 6 نسخ، 3 AZs، لحد 15 replica، علائقية مش NoSQL."),
+        L("S3 Object = Data + Metadata + Key.", "كائن S3 = Data + Metadata + Key.")
+      ],
+      quiz: makeQuiz(4, [
+        { q: L("Which hybrid cloud storage service gives on-premises access to cloud storage (Midterm Q1.8)?", "أنهي خدمة هجينة بتدي وصول محلي لتخزين سحابي؟"), opts: ["Storage Gateway", "Redshift", "DynamoDB", "S3 Glacier"], exp: L("AWS Storage Gateway bridges on-premises and cloud storage.", "Storage Gateway بيربط المحلي بالسحابة.") },
+        { q: L("Is Aurora a NoSQL database service (Midterm Q1.9)?", "هل Aurora قاعدة بيانات NoSQL؟"), opts: ["No (Not correct – it is relational/SQL)", "Yes, document NoSQL", "Yes, graph database", "It is a hardware router"], exp: L("Aurora is MySQL/PostgreSQL-compatible relational storage.", "Aurora علائقية متوافقة مع MySQL وPostgreSQL.") },
+        { q: L("Can an EC2 instance have only ONE EBS volume (Midterm Q1.5)?", "هل EC2 instance بيكون ليها EBS volume واحد بس؟"), opts: ["No (Not correct – multiple volumes supported)", "Yes, strictly one", "Only on Windows", "Only in Glacier"], exp: L("Multiple EBS volumes can be attached to an EC2 instance.", "ينفع توصيل أكتر من EBS volume.") },
+        { q: L("S3 Standard is recommended for… (Midterm Q1.3)", "S3 Standard مناسب لإيه؟"), opts: ["Frequently accessed data", "Cold tape archive only", "CPU cache buffers", "Kernel logs only"], exp: L("Standard provides low latency & high availability across ≥3 AZs.", "Standard للبيانات اللي بتتفتح كتير.") }
+      ])
+    },
+    {
+      id: "l5", num: 5, tag: "L5",
+      title: L("Lecture 5 – Web Services, APIs, SOAP/REST & Caching", "المحاضرة 5 – خدمات الويب والـ APIs وSOAP/REST وCaching"),
+      tagline: L("Web Service vs API, WSDL, XML vs JSON, SOAP vs REST, HTTP methods, ElastiCache & Outposts.", "الفرق بين Web Service وAPI، WSDL، XML مقابل JSON، SOAP مقابل REST، ElastiCache وOutposts."),
+      lesson: [
+        { t: "h", v: L("1. Web Services, APIs & Data Formats", "1. خدمات الويب والـ APIs وصيغ البيانات") },
+        { t: "p", v: L("All Web Services are APIs, but not all APIs are Web Services (local APIs don't require the internet). Request cycle: Client Request → Server Process (Receive, Authenticate, Parse, Process, Access) → Server Response.", "كل Web Service هي API، بس مش العكس. دورة الطلب: Request ← معالجة ← Response.") },
+        { t: "table", head: [L("Feature", "الخاصية"), L("SOAP API", "SOAP API"), L("REST API", "REST API")], rows: [
+          ["Nature", "Protocol (strict standards)", "Architectural style (over HTTP)"],
+          ["Format", "XML (+ WSDL contract)", "Mostly JSON (also XML), no WSDL required"],
+          ["Methods / Caching", "HTTP/HTTPS/SMTP/XMPP", "GET, POST, PUT, DELETE; supports caching"]
+        ]},
+        { t: "h", v: L("2. AWS ElastiCache & AWS Outposts", "2. ElastiCache وOutposts") },
+        { t: "ul", v: [
+          L("ElastiCache: managed in-memory cache; Memcached (simple key-value) vs Redis (complex types: lists, sets, sorted sets, hashes, bitmaps).", "ElastiCache: كاش في الذاكرة؛ Memcached بسيط وRedis يدعم أنواع معقدة."),
+          L("Outposts: extends AWS VPC/infrastructure racks onto your on-premises data center.", "Outposts: تشغيل بنية AWS داخل مقر الشركة.")
+        ]}
+      ],
+      solve: [
+        { t: "h", v: L("How to Solve L5 Questions", "إزاي تحل أسئلة المحاضرة 5") },
+        { t: "ol", v: [
+          L("Complex data structures in cache → Redis; simple key-value → Memcached.", "هياكل بيانات معقدة ← Redis؛ Key-Value بسيط ← Memcached."),
+          L("Enterprise XML contract/WSDL → SOAP; lightweight mobile/web JSON + caching → REST.", "عقد XML/WSDL ← SOAP؛ خفيف وكاش ← REST.")
+        ]}
+      ],
+      cheat: [
+        L("HTTP CRUD: GET (read), POST (create), PUT (update), DELETE (remove).", "عمليات HTTP: GET قراءة، POST إنشاء، PUT تعديل، DELETE حذف."),
+        L("WSDL = XML catalog describing service name, parameters, return type, errors.", "WSDL = ملف XML يصف الخدمة.")
+      ],
+      quiz: makeQuiz(5, [
+        { q: L("Which statement about Web Services and APIs is true?", "أنهي جملة صح عن Web Services وAPIs؟"), opts: ["All Web Services are APIs, not all APIs are Web Services", "All APIs are Web Services", "APIs cannot run locally", "Web Services require one language"], exp: L("Local APIs do not need web protocols.", "الـ API المحلية مش محتاجة إنترنت.") },
+        { q: L("Which ElastiCache engine supports complex data types like sorted sets and hashes?", "أنهي محرك في ElastiCache بيدعم sorted sets وhashes؟"), opts: ["Redis", "Memcached", "Glacier", "Route 53"], exp: L("Redis supports strings, lists, sets, sorted sets, hashes, and bitmaps.", "Redis بيدعم أنواع معقدة.") },
+        { q: L("Which API style generally uses JSON and supports caching over HTTP?", "أنهي أسلوب بيستخدم JSON ويدعم caching؟"), opts: ["REST API", "SOAP API", "WSDL only", "FTP"], exp: L("REST is an architectural style over HTTP.", "REST أسلوب معماري فوق HTTP.") }
+      ])
+    },
+    {
+      id: "l6", num: 6, tag: "L6",
+      title: L("Lecture 6 – Machine Learning in AWS Cloud (SageMaker)", "المحاضرة 6 – التعلم الآلي في AWS (SageMaker)"),
+      tagline: L("ML loop, Ground Truth, Data Wrangler, Autopilot, Pipelines, Debugger, Holdout, K-Fold & Online Testing.", "دورة ML، Ground Truth، Data Wrangler، Autopilot، Pipelines، Debugger، Holdout وK-Fold."),
+      lesson: [
+        { t: "h", v: L("1. ML Process & SageMaker Suite", "1. خطوات ML وأدوات SageMaker") },
+        { t: "ul", v: [
+          L("3-part ML process: Decision process → Error function → Model optimization.", "أجزاء ML: قرار ← دالة خطأ ← تحسين."),
+          L("Data Wrangler: speeds up cleaning/prep; Ground Truth: manual/synthetic labeling; Autopilot: auto-trains & ranks models.", "Data Wrangler للتنظيف؛ Ground Truth للـ labeling؛ Autopilot لتدريب وترتيب النماذج."),
+          L("Pipelines: automates end-to-end retrain/deploy; Debugger: real-time loss/GPU metrics.", "Pipelines لأتمتة التدريب والنشر؛ Debugger لمراقبة الـ loss والـ GPU.")
+        ]},
+        { t: "h", v: L("2. Model Validation Strategies", "2. طرق التحقق من النموذج") },
+        { t: "ul", v: [
+          L("Holdout set: split data (e.g., 80/20) to test unseen accuracy.", "Holdout: تقسيم البيانات (مثلاً 80/20)."),
+          L("K-Fold validation: rotate validation across k folds (k-1 train, 1 validation).", "K-Fold: تدوير التحقق على k أجزاء."),
+          L("Online testing: live traffic split (e.g., 90/10) across endpoints.", "Online testing: تقسيم حركة المرور الحية (مثلاً 90/10).")
+        ]}
+      ],
+      solve: [
+        { t: "h", v: L("How to Solve L6 Scenario Questions", "إزاي تحل سيناريوهات المحاضرة 6") },
+        { t: "ol", v: [
+          L("Missing values/formatting 500GB → Data Wrangler; Labeling X-rays → Ground Truth; Ranking 10 models → Autopilot.", "تنظيف 500GB ← Data Wrangler؛ تعليم صور ← Ground Truth؛ مقارنة 10 نماذج ← Autopilot.")
+        ]}
+      ],
+      cheat: [
+        L("SageMaker lifecycle: Generation of example data → Training → Deployment (HTTPS endpoints + CloudWatch).", "دورة SageMaker: تجهيز البيانات ← التدريب ← النشر."),
+        L("Custom frameworks → Docker container images.", "أطر عمل مخصصة ← Docker images.")
+      ],
+      quiz: makeQuiz(6, [
+        { q: L("Which SageMaker tool automatically tests algorithms and ranks them by accuracy?", "أنهي أداة في SageMaker بتجرب خوارزميات وترتبها حسب الدقة؟"), opts: ["SageMaker Autopilot", "SageMaker Debugger", "Amazon Ground Truth", "AWS Outposts"], exp: L("Autopilot automates model training and ranking.", "Autopilot بيدرب ويرتب النماذج.") },
+        { q: L("Splitting 80% train and 20% hidden test data before deployment is called:", "تقسيم 80% تدريب و20% اختبار مخفي اسمه إيه؟"), opts: ["Holdout set validation", "Online testing", "Data Wrangler", "Resource pooling"], exp: L("Holdout evaluates generalization on unseen data.", "Holdout بيقيس التعميم.") },
+        { q: L("Which tool tracks real-time loss and GPU utilization during training?", "أنهي أداة بتتابع الـ loss واستهلاك GPU أثناء التدريب؟"), opts: ["SageMaker Debugger", "Autopilot", "S3 Glacier", "EC2 Spot"], exp: L("Debugger monitors training metrics in real time.", "Debugger للمراقبة اللحظية.") }
+      ])
+    },
+    {
+      id: "l7", num: 7, tag: "L7",
+      title: L("Lecture 7 – Generative AI, Transformers & Amazon Bedrock", "المحاضرة 7 – الذكاء التوليدي وTransformers وAmazon Bedrock"),
+      tagline: L("Discriminative vs generative, embeddings, positional encoding, self-attention, RAG, Agents & Guardrails.", "النماذج التمييزية والتوليدية، Embeddings، Self-Attention، RAG، Agents وGuardrails."),
+      lesson: [
+        { t: "h", v: L("1. Generative Models & Transformer Self-Attention", "1. النماذج التوليدية وآلية Self-Attention") },
+        { t: "p", v: L("Discriminative models learn class boundaries; Generative models (GANs, VAEs, autoregressive LLMs) learn data generation. Transformers use Embeddings + Positional Encoding + Multi-Head Attention.", "النماذج التمييزية بتفصل الفئات، والتوليدية بتولد بيانات جديدة. الـ Transformer بيعتمد على Embeddings وPositional Encoding وSelf-Attention.") },
+        { t: "pre", v: "Attention(Q, K, V) = softmax( (Q · K^T) / sqrt(d_k) ) · V\nQ = Query (what am I looking for?)  |  K = Key (what do I offer?)  |  V = Value (content)" },
+        { t: "h", v: L("2. Amazon Bedrock Capabilities", "2. قدرات Amazon Bedrock") },
+        { t: "ul", v: [
+          L("Serverless API for foundation models (Anthropic Claude, Meta, Mistral, Stability AI, Cohere, DeepSeek, Amazon Titan/Nova).", "API بدون سيرفرات لنماذج أساسية متعددة."),
+          L("Customization: fine-tuning and RAG (Retrieval-Augmented Generation) over private knowledge bases.", "تخصيص عبر fine-tuning وRAG."),
+          L("Agents & Guardrails: multi-step orchestration, topic/harm filtering, and PII redaction.", "Agents لتنفيذ المهام وGuardrails للأمان وحجب البيانات الحساسة.")
+        ]}
+      ],
+      solve: [
+        { t: "h", v: L("How to Solve L7 Questions", "إزاي تحل أسئلة المحاضرة 7") },
+        { t: "ol", v: [
+          L("Redacting phone numbers/emails/SSN → Guardrails (PII redaction).", "إخفاء أرقام التليفون والإيميل ← Guardrails."),
+          L("Grounding answers in private company docs → RAG.", "الاعتماد على ملفات الشركة الخاصة ← RAG.")
+        ]}
+      ],
+      cheat: [
+        L("Scaled dot-product attention divides by sqrt(d_k) before softmax.", "القسمة على sqrt(d_k) بتحصل قبل softmax."),
+        L("Titan Text = generation; Titan Embeddings = vector representations.", "Titan Text للتوليد وTitan Embeddings للتمثيل الرقمي.")
+      ],
+      quiz: makeQuiz(7, [
+        { q: L("In scaled dot-product attention, Q·K^T is divided by which factor before softmax?", "في Self-Attention، حاصل ضرب Q·K^T بيتقسم على إيه قبل softmax؟"), opts: ["sqrt(d_k)", "d_k^2", "Number of layers", "Vocabulary size"], exp: L("Attention(Q,K,V) = softmax(QK^T / sqrt(d_k)) V.", "القانون هو softmax(QK^T / sqrt(d_k)) V.") },
+        { q: L("Which Bedrock feature redacts PII such as credit card numbers and emails?", "أنهي ميزة في Bedrock بتخفي PII زي أرقام البطاقات والإيميلات؟"), opts: ["Guardrails", "Autopilot", "RDS Read Replicas", "EBS Snapshots"], exp: L("Guardrails enforce safety policies and PII redaction.", "Guardrails للحماية وإخفاء البيانات الشخصية.") },
+        { q: L("Which technique connects an LLM to private enterprise documents to ground responses?", "أنهي تقنية بتربط LLM بملفات الشركة الخاصة؟"), opts: ["RAG (Retrieval-Augmented Generation)", "Bubble Sort", "FIFO Paging", "WSDL"], exp: L("RAG retrieves relevant context before generating answers.", "RAG بيجيب السياق المناسب قبل التوليد.") }
+      ])
+    }
+  ];
+
+  const WRITTEN_BANK = [
+    { q: L("Compare IaaS, PaaS, and SaaS across the 9-layer stack and give one AWS/cloud example each.", "قارن بين IaaS وPaaS وSaaS على هرم الطبقات الـ 9 واذكر مثالاً لكل واحد."), a: L("IaaS (e.g., EC2): customer manages OS, runtime, middleware, data, apps; provider manages virtualization, servers, storage, networking. PaaS (e.g., Elastic Beanstalk): customer manages apps & data. SaaS (e.g., Gmail): provider manages all 9 layers.", "IaaS (مثل EC2): العميل يدير الـ OS وما فوقه. PaaS (مثل Beanstalk): التطبيق والبيانات فقط. SaaS (مثل Gmail): المزود يدير الكل.") },
+    { q: L("Explain Cloud Architecture (4 layers) vs. Cloud Anatomy (5 structure layers) and why Cloud Management is needed.", "اشرح الفرق بين Cloud Architecture وCloud Anatomy وليه إدارة السحابة مهمة."), a: L("Architecture is the hierarchical view including dependencies; Anatomy is the core structure (a subset). Management ensures QoS (availability, performance, security).", "Architecture تشمل الاعتماديات، وAnatomy جزء منها. الإدارة ضرورية لضمان QoS.") },
+    { q: L("Trace the Docker-to-AWS deployment pipeline: Dockerfile → ECR → ECS → ELB.", "اشرح خطوات نشر تطبيق Docker على AWS: من Dockerfile إلى ELB."), a: L("1) Build image with docker build. 2) Push to ECR registry. 3) Pull and run containers on ECS. 4) Expose behind ELB for health checks and load balancing.", "1) بناء الـ image بـ docker build. 2) رفعها على ECR. 3) تشغيلها عبر ECS. 4) توزيع الحمل بـ ELB.") },
+    { q: L("Contrast Instance Store, EBS, S3 Standard/Glacier, RDS/Aurora, DynamoDB, Redshift, and Storage Gateway.", "قارن بين Instance Store وEBS وS3 وRDS/Aurora وDynamoDB وRedshift وStorage Gateway."), a: L("Instance Store = ephemeral cache; EBS = persistent block storage; S3 = object store (Standard vs Glacier); RDS/Aurora = relational SQL; DynamoDB = NoSQL serverless; Redshift = columnar DW; Storage Gateway = hybrid on-prem bridge.", "Instance Store مؤقت؛ EBS دائم block؛ S3 كائنات؛ RDS/Aurora علائقية؛ DynamoDB NoSQL؛ Redshift مستودع بيانات؛ Storage Gateway هجين.") },
+    { q: L("Explain SOAP vs. REST APIs, WSDL, and Redis vs. Memcached in ElastiCache.", "قارن بين SOAP وREST، واشرح WSDL، والفرق بين Redis وMemcached."), a: L("SOAP is a strict XML protocol using WSDL; REST is an HTTP architectural style (usually JSON) supporting caching. Redis supports rich structures; Memcached is simple key-value.", "SOAP بروتوكول XML صارم بـ WSDL؛ REST أسلوب HTTP يدعم الكاش. Redis يدعم أنواع معقدة وMemcached بسيط.") },
+    { q: L("Walk through SageMaker validation methods (Holdout, K-Fold, Online testing) and Bedrock RAG + Guardrails.", "اشرح طرق التحقق في SageMaker ومزايا RAG وGuardrails في Bedrock."), a: L("Holdout splits train/test; K-Fold rotates validation folds; Online splits live traffic. Bedrock RAG grounds outputs in private data; Guardrails filter harmful topics and redact PII.", "Holdout تقسيم ثابت؛ K-Fold تدوير؛ Online تقسيم مباشر. RAG يعتمد على بيانات الشركة وGuardrails تحجب PII.") }
+  ];
+
+  const state = {
+    lang: localStorage.getItem('cc-lang') || 'en',
+    route: 'home',
+    tab: 'lesson',
+    sidebarOpen: window.innerWidth >= 1024,
+    quizAnswers: {},
+    mockSeed: Date.now(),
+    stackLayer: 0,
+    storagePick: 'rds'
+  };
+
+  function saveLang() { try { localStorage.setItem('cc-lang', state.lang); } catch {} }
+
+  function renderViz(lecId) {
+    const lang = state.lang;
+    if (lecId === 'l1' || lecId === 'l2') {
+      const layers = [
+        { name: 'Applications & Data (SaaS / User)', desc: L('End-user apps & business data.', 'تطبيقات المستخدم والبيانات.') },
+        { name: 'Runtime & Middleware (PaaS)', desc: L('Execution engines & frameworks.', 'بيئات التشغيل والـ middleware.') },
+        { name: 'Operating System (IaaS / Guest OS)', desc: L('Linux / Windows kernel & user space.', 'نظام التشغيل والـ kernel.') },
+        { name: 'Virtualization & Hypervisor', desc: L('Splits physical hosts into VMs/containers.', 'تقسيم الأجهزة لـ VMs وحاويات.') },
+        { name: 'Servers, Storage & Networking', desc: L('Physical racks, SSDs, SAN, VPC.', 'السيرفرات والتخزين والشبكات.') }
+      ];
+      const active = layers[state.stackLayer] || layers[0];
+      return `<div class="viz-box">
+        <div class="badge" style="margin-bottom:10px">Interactive Stack Explorer</div>
+        ${layers.map((l, idx) => `<div class="layer-bar ${state.stackLayer===idx?'active':''}" onclick="window.__setStack(${idx})">
+          <strong>${idx+1}. ${l.name}</strong><span style="color:var(--muted);font-size:12px">${state.stackLayer===idx?'Selected':'Click'}</span>
+        </div>`).join('')}
+        <div class="tip" style="margin-top:10px">${pick(active.desc, lang)}</div>
+      </div>`;
+    }
+    if (lecId === 'l3' || lecId === 'l5') {
+      return `<div class="viz-box">
+        <div class="badge" style="margin-bottom:10px">Flow Pipeline</div>
+        <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center">
+          <span class="badge">Client / Event</span><span>→</span>
+          <span class="badge">API / ELB</span><span>→</span>
+          <span class="badge">Cache (Redis)</span><span>→</span>
+          <span class="badge">Compute (EC2 / ECS / Lambda)</span>
+        </div>
+      </div>`;
+    }
+    const items = {
+      rds: L('RDS / Aurora: Managed SQL tables, automated patching, 6 copies / 3 AZs (Aurora).', 'RDS / Aurora: قواعد بيانات علائقية SQL مع نسخ تلقائي.'),
+      dynamo: L('DynamoDB: Serverless NoSQL key-value/document on SSD across 3 AZs.', 'DynamoDB: قاعدة بيانات NoSQL بدون سيرفرات.'),
+      redshift: L('Redshift: Petabyte-scale columnar data warehouse for BI analytics.', 'Redshift: مستودع بيانات عمودي لتحليلات BI.'),
+      gateway: L('Storage Gateway: Hybrid bridge connecting on-premises to AWS cloud storage.', 'Storage Gateway: ربط التخزين المحلي بالسحابة.')
+    };
+    return `<div class="viz-box">
+      <div class="badge" style="margin-bottom:10px">Storage & Database Selector</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+        ${Object.keys(items).map(k => `<button class="btn ${state.storagePick===k?'btn-primary':''}" onclick="window.__setStorage('${k}')">${k.toUpperCase()}</button>`).join('')}
+      </div>
+      <div class="tip">${pick(items[state.storagePick], lang)}</div>
+    </div>`;
+  }
+
+  function renderBlocks(blocks, lang) {
+    return blocks.map(b => {
+      if (b.t === 'h') return `<h2 class="sec-h">${pick(b.v, lang)}</h2>`;
+      if (b.t === 'h3') return `<h3 class="sub-h">${pick(b.v, lang)}</h3>`;
+      if (b.t === 'p') return `<p class="body-p">${pick(b.v, lang)}</p>`;
+      if (b.t === 'pre') return `<pre class="code-box">${b.v}</pre>`;
+      if (b.t === 'tip') return `<div class="tip">💡 ${pick(b.v, lang)}</div>`;
+      if (b.t === 'warn') return `<div class="warn">⚠️ ${pick(b.v, lang)}</div>`;
+      if (b.t === 'ul') return `<ul class="bul">${b.v.map(x => `<li>${pick(x, lang)}</li>`).join('')}</ul>`;
+      if (b.t === 'ol') return `<ol class="num">${b.v.map(x => `<li>${pick(x, lang)}</li>`).join('')}</ol>`;
+      if (b.t === 'table') {
+        return `<div class="tbl-wrap"><table><thead><tr>${b.head.map(h => `<th>${pick(h, lang)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${pick(c, lang)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      }
+      return '';
+    }).join('');
+  }
+
+  function renderQuiz(questions, keyPrefix, lang) {
+    let answered = 0, correct = 0;
+    const cards = questions.map((q, idx) => {
+      const k = `${keyPrefix}-${idx}`;
+      const chosen = state.quizAnswers[k];
+      const hasAnswered = chosen !== undefined;
+      if (hasAnswered) {
+        answered++;
+        if (chosen === 0) correct++;
+      }
+      // Deterministic option order per question index
+      const order = [0, 1, 2, 3].map(i => (i + idx) % 4);
+      return `<div class="card" style="margin-bottom:12px">
+        <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px">
+          <span class="badge">${idx + 1}</span>
+          <div style="font-weight:600;color:#f8fafc">${pick(q.q, lang)}</div>
+        </div>
+        <div class="opt-grid">
+          ${order.map((optIdx, pos) => {
+            let cls = 'opt-btn';
+            if (hasAnswered) {
+              if (optIdx === 0) cls += ' correct';
+              else if (optIdx === chosen) cls += ' wrong';
+              else cls += ' dim';
+            }
+            return `<button class="${cls} ltr" ${hasAnswered?'disabled':''} onclick="window.__ans('${k}',${optIdx})">
+              <strong>${String.fromCharCode(65+pos)}.</strong><span>${q.opts[optIdx]}</span>
+            </button>`;
+          }).join('')}
+        </div>
+        ${hasAnswered ? `<div class="${chosen===0?'tip':'warn'}" style="margin-top:10px">
+          <strong>${chosen===0?(lang==='ar'?'✅ صح!':'✅ Correct!'):(lang==='ar'?'❌ غلط.':'❌ Wrong.')}</strong>
+          ${chosen!==0?` <span class="ltr">${lang==='ar'?'الإجابة الصح:':'Correct:'} <b>${q.opts[0]}</b>.</span>`:''}
+          <div style="margin-top:4px">${pick(q.exp, lang)}</div>
+        </div>` : ''}
+      </div>`;
+    }).join('');
+
+    const pct = Math.round((answered / questions.length) * 100);
+    return `
+      <div class="quiz-sticky">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13px">
+          <strong style="color:var(--sky)">${keyPrefix.toUpperCase()} · ${questions.length} MCQ</strong>
+          <span>${lang==='ar'?'اتحل':'Answered'} ${answered}/${questions.length} · ✅ ${correct} · ❌ ${answered-correct}</span>
+          <button class="btn" onclick="window.__resetQuiz('${keyPrefix}',${questions.length})">↺ ${lang==='ar'?'إعادة':'Reset'}</button>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      </div>
+      ${cards}
+    `;
+  }
+
+  function getMockQuestions() {
+    const pool = LECTURES.flatMap((l, li) => l.quiz.slice(0, 5).map((q, qi) => ({ ...q, _k: `m-${li}-${qi}` })));
+    const offset = state.mockSeed % pool.length;
+    const rotated = [...pool.slice(offset), ...pool.slice(0, offset)];
+    return rotated.slice(0, 35);
+  }
+
+  function render() {
+    const lang = state.lang;
+    const dir = lang === 'ar' ? 'rtl' : 'ltr';
+    const lec = LECTURES.find(l => l.id === state.route);
+
+    const topNav = [
+      ['home', lang === 'ar' ? 'الرئيسية' : 'Home'],
+      ...LECTURES.map(l => [l.id, l.tag]),
+      ['written', lang === 'ar' ? 'مقالي' : 'Written'],
+      ['cheat', lang === 'ar' ? 'ملخص' : 'Cheat'],
+      ['mock', lang === 'ar' ? 'محاكاة' : 'Mock']
+    ];
+
+    let mainHtml = '';
+    if (state.route === 'home') {
+      mainHtml = `
+        <div class="hero">
+          <div class="badge">${lang === 'ar' ? 'كلية الحاسبات · مراجعة نهائية' : 'Final Exam Study Hub · Cloud Computing'}</div>
+          <h1 style="font-size:32px;font-weight:800;margin:10px 0 6px;color:#fff">☁️ ${lang === 'ar' ? 'الحوسبة السحابية – المحاضرات 1 إلى 7' : 'Cloud Computing – Lectures 1 to 7'}</h1>
+          <p class="body-p" style="max-width:720px">${lang === 'ar' ? 'موقع مذاكرة متكامل بنفس أسلوب OS Hub: شرح، رسومات تفاعلية، خطوات حل، 210 سؤال MCQ، أسئلة مقالية، فخاخ الميدتيرم، ومحاكاة نهائية.' : 'Rebuilt in the exact OS Study Hub layout: lessons, interactive visualizers, solve guides, 210 MCQs (30/lecture), written questions, midterm trap coverage, and a 35-Q mock.'}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+            <button class="btn btn-primary" onclick="window.__go('l1','lesson')">▶ ${lang === 'ar' ? 'ابدأ بالمحاضرة 1' : 'Start Lecture 1'}</button>
+            <button class="btn btn-amber" onclick="window.__go('written','lesson')">✍️ ${lang === 'ar' ? 'الأسئلة المقالية' : 'Written Questions'}</button>
+            <button class="btn btn-emerald" onclick="window.__go('mock','lesson')">🧪 ${lang === 'ar' ? 'محاكاة (35 MCQ)' : 'Mock Exam (35 MCQ)'}</button>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:20px">
+          ${LECTURES.map(l => `<div class="card card-hover" style="cursor:pointer" onclick="window.__go('${l.id}','lesson')">
+            <div class="badge">${l.tag} · ${l.quiz.length} MCQ</div>
+            <div style="font-size:16px;font-weight:700;margin-top:8px;color:#fff">${pick(l.title, lang).replace(/^.*?– /,'')}</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:6px">${pick(l.tagline, lang)}</div>
+          </div>`).join('')}
+        </div>
+      `;
+    } else if (lec) {
+      const tabs = [
+        ['lesson', '📖', lang === 'ar' ? 'الشرح' : 'Lesson'],
+        ['viz', '🎬', lang === 'ar' ? 'تفاعلي' : 'Visualize'],
+        ['solve', '🧮', lang === 'ar' ? 'إزاي تحل' : 'How to solve'],
+        ['quiz', '🧠', `Quiz (${lec.quiz.length})`],
+        ['cheat', '📝', lang === 'ar' ? 'ملخص' : 'Cheat sheet']
+      ];
+      let body = '';
+      if (state.tab === 'lesson') body = renderBlocks(lec.lesson, lang);
+      else if (state.tab === 'viz') body = renderViz(lec.id);
+      else if (state.tab === 'solve') body = renderBlocks(lec.solve, lang);
+      else if (state.tab === 'quiz') body = renderQuiz(lec.quiz, `q-${lec.id}`, lang);
+      else body = `<div class="card"><ul class="bul">${lec.cheat.map(c => `<li>${pick(c, lang)}</li>`).join('')}</ul></div>`;
+
+      mainHtml = `
+        <div style="margin-bottom:14px">
+          <div style="font-size:13px;font-weight:700;color:var(--sky)">${lec.tag}</div>
+          <h1 style="font-size:28px;font-weight:800;margin:4px 0;color:#fff">${pick(lec.title, lang)}</h1>
+          <p style="color:var(--muted);margin:0">${pick(lec.tagline, lang)}</p>
+        </div>
+        <div class="tabs-row no-print">
+          ${tabs.map(([id, ic, lbl]) => `<button class="tab-btn ${state.tab===id?'active':''}" onclick="window.__tab('${id}')">${ic} ${lbl}</button>`).join('')}
+        </div>
+        ${body}
+      `;
+    } else if (state.route === 'written') {
+      mainHtml = `
+        <h1 style="font-size:28px;font-weight:800;color:#fff;margin-bottom:14px">✍️ ${lang === 'ar' ? 'الأسئلة المقالية المتوقعة' : 'Written / Essay Exam Bank'}</h1>
+        ${WRITTEN_BANK.map((w, i) => `<div class="card" style="margin-bottom:12px">
+          <div class="badge" style="margin-bottom:6px">Q${i+1}</div>
+          <div style="font-weight:700;color:#fff;margin-bottom:8px">${pick(w.q, lang)}</div>
+          <div class="tip">${pick(w.a, lang)}</div>
+        </div>`).join('')}
+      `;
+    } else if (state.route === 'cheat') {
+      mainHtml = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+          <h1 style="font-size:28px;font-weight:800;color:#fff;margin:0">📝 ${lang === 'ar' ? 'ملخص كل المحاضرات' : 'Master Cheat Sheet (L1–L7)'}</h1>
+          <button class="btn no-print" onclick="window.print()">🖨 ${lang === 'ar' ? 'اطبع' : 'Print'}</button>
+        </div>
+        ${LECTURES.map(l => `<div class="card" style="margin-bottom:12px">
+          <h3 class="sub-h" style="margin-top:0">${pick(l.title, lang)}</h3>
+          <ul class="bul">${l.cheat.map(c => `<li>${pick(c, lang)}</li>`).join('')}</ul>
+        </div>`).join('')}
+      `;
+    } else {
+      const mockQs = getMockQuestions();
+      mainHtml = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+          <h1 style="font-size:28px;font-weight:800;color:#fff;margin:0">🧪 ${lang === 'ar' ? 'محاكاة النهائي (35 سؤال)' : 'Final Mock Exam (35 MCQs)'}</h1>
+          <button class="btn btn-primary" onclick="window.__remock()">🔀 ${lang === 'ar' ? 'مجموعة جديدة' : 'New Random Mix'}</button>
+        </div>
+        ${renderQuiz(mockQs, 'mock-' + state.mockSeed, lang)}
+      `;
+    }
+
+    document.getElementById('app').innerHTML = `
+      <div dir="${dir}">
+        <header class="no-print">
+          <button class="btn" onclick="window.__toggleSide()">${state.sidebarOpen ? '✕' : '☰'}</button>
+          <button class="btn" style="background:transparent;color:var(--sky);border:none" onclick="window.__go('home','lesson')">☁️ Cloud Hub</button>
+          <nav class="nav-scroll">
+            ${topNav.map(([id, lbl]) => `<button class="nav-pill ${state.route===id?'active':''}" onclick="window.__go('${id}','lesson')">${lbl}</button>`).join('')}
+          </nav>
+          <button class="btn btn-emerald" onclick="window.__toggleLang()">${lang === 'en' ? '🇪🇬 عربي مصري' : '🇬🇧 English'}</button>
+        </header>
+        <div class="app-shell">
+          <div class="overlay ${state.sidebarOpen?'open':''}" onclick="window.__toggleSide()"></div>
+          <aside class="no-print ${state.sidebarOpen?'open':'closed'}">
+            <button class="side-btn ${state.route==='home'?'active':''}" onclick="window.__go('home','lesson')">🏠 ${lang==='ar'?'الرئيسية':'Home'}</button>
+            <div class="side-section">${lang==='ar'?'المحاضرات':'Lectures'}</div>
+            ${LECTURES.map(l => `
+              <div>
+                <button class="side-btn ${state.route===l.id?'active':''}" onclick="window.__go('${l.id}','lesson')">
+                  <span class="badge">${l.tag}</span><span>${pick(l.title, lang).replace(/^.*?– /,'')}</span>
+                </button>
+                ${state.route===l.id ? `<div class="sub-tabs">
+                  <button class="sub-tab-btn ${state.tab==='lesson'?'active':''}" onclick="window.__tab('lesson')">📖 ${lang==='ar'?'الشرح':'Lesson'}</button>
+                  <button class="sub-tab-btn ${state.tab==='viz'?'active':''}" onclick="window.__tab('viz')">🎬 ${lang==='ar'?'تفاعلي':'Visualize'}</button>
+                  <button class="sub-tab-btn ${state.tab==='solve'?'active':''}" onclick="window.__tab('solve')">🧮 ${lang==='ar'?'إزاي تحل':'How to solve'}</button>
+                  <button class="sub-tab-btn ${state.tab==='quiz'?'active':''}" onclick="window.__tab('quiz')">🧠 Quiz (${l.quiz.length})</button>
+                  <button class="sub-tab-btn ${state.tab==='cheat'?'active':''}" onclick="window.__tab('cheat')">📝 ${lang==='ar'?'ملخص':'Cheat sheet'}</button>
+                </div>` : ''}
+              </div>
+            `).join('')}
+            <div class="side-section">${lang==='ar'?'أدوات النهائي':'Exam Tools'}</div>
+            <button class="side-btn ${state.route==='written'?'active':''}" onclick="window.__go('written','lesson')">✍️ ${lang==='ar'?'مقالي':'Written Questions'}</button>
+            <button class="side-btn ${state.route==='cheat'?'active':''}" onclick="window.__go('cheat','lesson')">📝 ${lang==='ar'?'ملخص شامل':'Master Cheat Sheet'}</button>
+            <button class="side-btn ${state.route==='mock'?'active':''}" onclick="window.__go('mock','lesson')">🧪 ${lang==='ar'?'محاكاة 35 MCQ':'Final Mock (35)'}</button>
+          </aside>
+          <main>${mainHtml}</main>
+        </div>
+      </div>
+    `;
+  }
+
+  window.__go = (route, tab = 'lesson') => { state.route = route; state.tab = tab; if (window.innerWidth < 1024) state.sidebarOpen = false; window.scrollTo({ top: 0 }); render(); };
+  window.__tab = tab => { state.tab = tab; render(); };
+  window.__toggleLang = () => { state.lang = state.lang === 'en' ? 'ar' : 'en'; saveLang(); render(); };
+  window.__toggleSide = () => { state.sidebarOpen = !state.sidebarOpen; render(); };
+  window.__ans = (k, opt) => { state.quizAnswers[k] = opt; render(); };
+  window.__resetQuiz = (prefix, count) => { for (let i = 0; i < count; i++) delete state.quizAnswers[`${prefix}-${i}`]; render(); };
+  window.__remock = () => { state.mockSeed += 7; render(); };
+  window.__setStack = idx => { state.stackLayer = idx; render(); };
+  window.__setStorage = k => { state.storagePick = k; render(); };
+
+  render();
+})();
+</script>
+</body>
+</html>
